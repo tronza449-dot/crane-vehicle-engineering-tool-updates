@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "รถเคลื่อนย้ายซากสัตว์เพื่อการศึกษา",
-  "updatedAt": "2026-12-02T17:52:43+00:00",
+  "updatedAt": "2026-12-02T18:31:44+00:00",
   "currency": "THB",
   "items": [
     {
@@ -2875,7 +2875,7 @@
       "category": "เครื่องกล",
       "name": "Stainless 304 sheet 1.5 mm, cut to size (battery box walls + lid + 4 latch catch tabs)",
       "partNumber": "",
-      "spec": "ผนังกล่อง: พับเป็นปลอก 4 ด้าน 601×283 สูง 257 (แผ่นคลี่ ~1770×285) + ฝา 604×286 ขอบ 25 (แผ่นคลี่ ~660×340) + แท็บรับตัวล็อก 24×15 ×4; น้ำหนัก CAD ผนัง 5.41 + ฝา 2.61 กก.",
+      "spec": "ผนังกล่อง: พับเป็นปลอก 4 ด้าน 601×283 สูง 257 (แผ่นคลี่ ~1770×285) + ฝา 604×286 ขอบ 25 (แผ่นคลี่ ~660×340) + แท็บรับตัวล็อก 24×15 ×4; น้ำหนัก CAD ผนัง 5.44 + ฝา 2.61 กก.",
       "qty": 4,
       "unit": "แผ่น (30×60 ซม. เทียบพื้นที่)",
       "unitWeightKg": null,
@@ -2884,7 +2884,7 @@
       "supplier": "kitwattana (Lazada) — ราคาหน้าเว็บ ณ 2 ธ.ค. 2026",
       "link": "https://www.lazada.co.th/products/pdp-i1718134901.html",
       "connection": "BTR07 ผนังกล่องแบต ครอบขอบถาด BTR01 (รีเวท + ซิลิโคน), BTR08 ฝายกออกได้, BTR11 แท็บรับตัวล็อก",
-      "notes": "[SolidWorks: BTR07_Battery_Box_Walls_304_t1.5_601x257x283; BTR08_Battery_Box_Lid_304_t1.5; BTR11_Lid_Latch_Catch_Tab_304] 2 ธ.ค. 2026: เพิ่มจากแบบกล่องแบตสแตนเลส (Battery_Tray, 31 ต.ค. 2026) ที่ยังไม่อยู่ใน BOM (Claude) | ราคาประเมิน: แผ่นหนา 1.5 ขนาด 30×60 ราคา 460 บาท × 4 แผ่นตามพื้นที่ (~0.72 ม²) — ผนังยาว 1770 มม. เกินแผ่น 60 ซม. ต้องทักร้าน (รับตัดตามขนาด) ขอใบเสนอราคาตัด 1770×285 + 660×340",
+      "notes": "[SolidWorks: BTR07_Battery_Box_Walls_304_t1.5_601x257x283; BTR08_Battery_Box_Lid_304_t1.5; BTR11_Lid_Latch_Catch_Tab_304] 2 ธ.ค. 2026: เพิ่มจากแบบกล่องแบตสแตนเลส (Battery_Tray, 31 ต.ค. 2026) ที่ยังไม่อยู่ใน BOM (Claude) | ราคาประเมิน: แผ่นหนา 1.5 ขนาด 30×60 ราคา 460 บาท × 4 แผ่นตามพื้นที่ (~0.72 ม²) — ผนังยาว 1770 มม. เกินแผ่น 60 ซม. ต้องทักร้าน (รับตัดตามขนาด) ขอใบเสนอราคาตัด 1770×285 + 660×340 | 2 ธ.ค. 2026: ตัดมิเตอร์ PM1/PM2 บนกล่องแบตออกตามผู้ใช้ (ซ้ำกับ #21 บนแท่นคอนโทรล) ผนังไม่มีช่องมิเตอร์แล้ว (Claude)",
       "section": "6. Battery tray + batteries (ถาดแบต)",
       "side": "structure",
       "type": "Machined / fabricated parts"
@@ -2999,25 +2999,6 @@
       "link": "https://th.rs-online.com/web/p/enclosure-ventilation/1749385",
       "connection": "VT1 ผนังหน้ากล่องแบต (ระบายไอร้อนตอนชาร์จ)",
       "notes": "[SolidWorks: VT1_Breather_Vent_M12_IP67] 2 ธ.ค. 2026: เพิ่มจากแบบกล่องแบตสแตนเลส (Battery_Tray, 31 ต.ค. 2026) ที่ยังไม่อยู่ใน BOM (Claude)",
-      "section": "6. Battery tray + batteries (ถาดแบต)",
-      "side": "structure",
-      "type": "Machined / fabricated parts"
-    },
-    {
-      "id": "191",
-      "category": "สายไฟ/ขั้วต่อ",
-      "name": "Panel voltmeter 0.56 in LED, 2-wire, DC 5–120 V (battery box)",
-      "partNumber": "",
-      "spec": "ขนาดหน้า ~48×29 มม.",
-      "qty": 2,
-      "unit": "ตัว",
-      "unitWeightKg": null,
-      "unitPrice": 27.0,
-      "status": "",
-      "supplier": "Lazada — ณ 2 ธ.ค. 2026",
-      "link": "https://www.lazada.co.th/products/pdp-i5295484839.html",
-      "connection": "PM1 แบต 72 V + PM2 แบต 12 V ข้างช่องชาร์จ ผนังซ้ายกล่องแบต",
-      "notes": "[SolidWorks: PM_Battery_Meter_Panel_48x29] 2 ธ.ค. 2026: เพิ่มจากแบบกล่องแบตสแตนเลส (Battery_Tray, 31 ต.ค. 2026) ที่ยังไม่อยู่ใน BOM (Claude)",
       "section": "6. Battery tray + batteries (ถาดแบต)",
       "side": "structure",
       "type": "Machined / fabricated parts"
