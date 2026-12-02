@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "รถเคลื่อนย้ายซากสัตว์เพื่อการศึกษา",
-  "updatedAt": "2026-12-02T18:31:44+00:00",
+  "updatedAt": "2026-12-02T19:23:02+00:00",
   "currency": "THB",
   "items": [
     {
@@ -3656,13 +3656,13 @@
       "stock_length_m": 6.0,
       "weight_reference_length_m": 6.0,
       "weight_reference_kg": 25.1,
-      "notes": "แก้จากแบบ Cart_RevH_ALL: 2 เส้นในจำนวนเดิมเปลี่ยนเป็นหนา 4 มม. (ใต้ฐานเครน)",
+      "notes": "คานขวาง 8 เส้น หนา 2 มม. (คานใต้เครน 2 เส้นแยกเป็นหนา 3.2 มม. ดูแถว 6)",
       "material": "กัลวาไนซ์"
     },
     {
       "id": "4",
       "member": "ที่รอง",
-      "material": "สแตนเลส SUS 316",
+      "material": "สแตนเลส SUS304",
       "profile": "ชิ้นส่วนอื่น",
       "size": "960x800x2",
       "qty": 1,
@@ -3670,7 +3670,7 @@
       "stock_length_m": null,
       "weight_reference_length_m": null,
       "weight_reference_kg": null,
-      "notes": "",
+      "notes": "วัสดุใน SolidWorks: AISI 304 (ตาม BOM #26)",
       "weight_mode": "manual",
       "link": "",
       "manual_unit_weight_kg": 12.26
@@ -3686,7 +3686,7 @@
       "stock_length_m": 6.0,
       "weight_reference_length_m": 6.0,
       "weight_reference_kg": 43.4,
-      "notes": "เปลี่ยนเป็นหนา 4 มม. ตามผลซิม (เพิ่มจากแบบ Cart_RevH_ALL (Claude, 23 ต.ค. 2026)) | 2 ธ.ค. 2026: หนาจริง 3.2 มม. (ตาม #58), น้ำหนักอ้างอิง 43.4 กก./6 ม. จากมวล SolidWorks 7.24 กก./ม. (Claude)"
+      "notes": "ท่อใต้ฐานเครน หนา 3.2 มม. ตัดจากเส้นเดียวกับ #58; น้ำหนักอ้างอิง 43.4 กก./6 ม. จากมวล SolidWorks 7.24 กก./ม."
     },
     {
       "id": "6",
@@ -3698,7 +3698,7 @@
       "stock_length_m": 6.0,
       "weight_reference_length_m": 6.0,
       "weight_reference_kg": 43.4,
-      "notes": "คานขวางบนที่รับท่อใต้ฐานเครน; น้ำหนักอ้างอิงคำนวณ 8.9 กก./ม. (ยืนยันกับร้าน); เพิ่มจากแบบ Cart_RevH_ALL (Claude, 23 ต.ค. 2026) | 2 ธ.ค. 2026: หนาจริง 3.2 มม. (ตาม #58), น้ำหนักอ้างอิง 43.4 กก./6 ม. จากมวล SolidWorks 7.24 กก./ม. (Claude)",
+      "notes": "คานขวางบนที่รับท่อใต้ฐานเครน หนา 3.2 มม. ตัดจากเส้นเดียวกับ #58; น้ำหนักอ้างอิง 43.4 กก./6 ม. จากมวล SolidWorks 7.24 กก./ม.",
       "material": "กัลวาไนซ์"
     },
     {
@@ -3713,6 +3713,84 @@
       "weight_reference_length_m": 6.0,
       "weight_reference_kg": 43.4,
       "notes": "เชื่อมใต้คานขวาง 760 (ใต้เครน) รับท่อ 250; ตัดจากเส้นเดียวกับ #58 (Claude, 2 ธ.ค. 2026)"
+    },
+    {
+      "id": "8",
+      "member": "รางบนตู้ 72V (M02)",
+      "material": "เหล็ก",
+      "profile": "เหล็กฉาก",
+      "size": "40×40×4 mm",
+      "qty": 2,
+      "length_mm": 460,
+      "stock_length_m": 6.0,
+      "weight_reference_length_m": null,
+      "weight_reference_kg": null,
+      "notes": "ตาม BOM #143"
+    },
+    {
+      "id": "9",
+      "member": "ฉากล่างตู้ 72V (M03)",
+      "material": "เหล็ก",
+      "profile": "เหล็กฉาก",
+      "size": "40×40×4 mm",
+      "qty": 1,
+      "length_mm": 540,
+      "stock_length_m": 6.0,
+      "weight_reference_length_m": null,
+      "weight_reference_kg": null,
+      "notes": "ตาม BOM #144"
+    },
+    {
+      "id": "10",
+      "member": "คลิปตู้ 72V (M04 ซ้าย, M05 ขวา)",
+      "material": "เหล็ก",
+      "profile": "เหล็กฉาก",
+      "size": "40×40×4 mm",
+      "qty": 2,
+      "length_mm": 80,
+      "stock_length_m": 6.0,
+      "weight_reference_length_m": null,
+      "weight_reference_kg": null,
+      "notes": "ตาม BOM #145, #172"
+    },
+    {
+      "id": "11",
+      "member": "รางเลื่อนตะกร้า ซ้าย/ขวา",
+      "material": "เหล็กดำ",
+      "profile": "เหล็กฉาก",
+      "size": "40×40×3 mm",
+      "qty": 2,
+      "length_mm": 662,
+      "stock_length_m": 6.0,
+      "weight_reference_length_m": null,
+      "weight_reference_kg": null,
+      "notes": "ตาม BOM #173 (ทาสีกันสนิม)"
+    },
+    {
+      "id": "12",
+      "member": "ตัวกดแบต (BTR05, BTR06)",
+      "material": "กัลวาไนซ์",
+      "profile": "เหล็กแบน",
+      "size": "30×4 mm",
+      "qty": 2,
+      "length_mm": 271,
+      "stock_length_m": 6.0,
+      "weight_reference_length_m": null,
+      "weight_reference_kg": null,
+      "notes": "ตาม BOM #141"
+    },
+    {
+      "id": "13",
+      "member": "เสากดถาดเลื่อน (FBS08)",
+      "material": "สแตนเลส SUS304",
+      "profile": "เหล็กแบน",
+      "size": "50×3 mm",
+      "qty": 2,
+      "length_mm": 95,
+      "stock_length_m": null,
+      "weight_reference_length_m": null,
+      "weight_reference_kg": null,
+      "notes": "ตาม BOM #183 ซื้อตัด 20 ซม."
     }
   ],
   "sectionLayout": {
