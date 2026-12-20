@@ -45,17 +45,14 @@ class CategoryDataTests(unittest.TestCase):
         bom_core.ensure_doc(doc)
         # The original engineering BOM contains 33 baseline IDs. Real users
         # can append items later; do not fail CI just because BOM grew.
-        items_by_id = {str(item["id"]): item for item in doc["items"]}
+        # Live data is edited by people through Auto Save: they may add items,
+        # re-classify them, or use their own sub-category labels. CI checks
+        # that the data is valid and every label maps to a major category,
+        # not that it still matches the original baseline.
         self.assertGreaterEqual(len(doc["items"]), len(bom_categories.ID_TO_CATEGORY))
-        for item_id, category in bom_categories.ID_TO_CATEGORY.items():
-            # The current live BOM may remove an obsolete baseline row; all
-            # retained baseline IDs must use their mapped major category.
-            if item_id in items_by_id:
-                self.assertEqual(items_by_id[item_id]["category"], category)
-        self.assertTrue({x.get("category") for x in doc["items"]}.issubset(
-            set(bom_categories.CATEGORY_OPTIONS)))
-        self.assertEqual({x.get("category") for x in doc["items"]},
-                         {"เครื่องกล", "ไฟฟ้ากำลัง", "อิเล็กทรอนิกส์/ควบคุม"})
+        for item in doc["items"]:
+            self.assertIn(bom_categories.normalize_category(item.get("category")),
+                          bom_categories.CATEGORY_OPTIONS)
         summary = bom_categories.summary(doc["items"])
         self.assertEqual(sum(count for _, count in summary), len(doc["items"]))
         self.assertEqual(

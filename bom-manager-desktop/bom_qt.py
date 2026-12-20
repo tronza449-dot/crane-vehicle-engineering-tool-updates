@@ -40,6 +40,7 @@ import bom_advanced
 import bom_import_excel
 import bom_purchase_pdf
 import bom_debug
+import bom_lock
 import bom_qt_theme as theme
 import updater
 
@@ -901,6 +902,9 @@ class WeightEntryDialog(QDialog):
             QMessageBox.warning(self, "น้ำหนักไม่ถูกต้อง",
                                 "กรุณากรอกน้ำหนักต่อหน่วยเป็นตัวเลขที่มากกว่า 0 kg")
             return
+        if bom_lock.is_locked(item):
+            self.owner._warn_locked(item, "แก้น้ำหนัก")
+            return
         item["unitWeightKg"] = round(weight, 6)
         self.owner.changed()
         self.refresh()
@@ -936,6 +940,9 @@ class WeightEntryDialog(QDialog):
             old, 0.001, 1000000.0, 3)
         if not ok:
             return
+        if bom_lock.is_locked(item):
+            self.owner._warn_locked(item, "แก้น้ำหนัก")
+            return
         item["unitWeightKg"] = round(value, 6)
         self.owner.changed()
         self.refresh()
@@ -949,6 +956,9 @@ class WeightEntryDialog(QDialog):
                 self, "ยืนยันล้างน้ำหนัก",
                 f'ล้างน้ำหนักของ BOM {item.get("id")} • {item.get("name")} หรือไม่?\\n'
                 "รายการจะกลับไปอยู่ในตัวเลือกสำหรับกรอกน้ำหนัก") != QMessageBox.StandardButton.Yes:
+            return
+        if bom_lock.is_locked(item):
+            self.owner._warn_locked(item, "แก้น้ำหนัก")
             return
         item["unitWeightKg"] = None
         self.owner.changed()
@@ -1048,6 +1058,8 @@ class BOMWindow(QMainWindow):
         self.downloading = False
         self.cancel_download = threading.Event()
         self.cache_path = self._cache_path()
+        self._lock_registry = None
+        self._lock_notice = None
         self.nav_buttons = []
         self.zoom_factor = theme.current_scale()
         self.last_git_ok = None
@@ -1593,6 +1605,10 @@ class BOMWindow(QMainWindow):
         actions.addWidget(self._button("+ เพิ่มอุปกรณ์", lambda: self.edit_record("items"), "primary"))
         actions.addWidget(self._button("แก้ไขรายการ", lambda: self.edit_record("items", True)))
         actions.addWidget(self._button("ลบที่เลือก", lambda: self.delete_record("items"), "danger"))
+        self.lock_btn = self._button("🔒 ล็อก / 🔓 ปลดล็อก", self.toggle_item_lock)
+        self.lock_btn.setToolTip("รายการที่เพิ่มในโปรแกรมจะล็อกอัตโนมัติ · ล็อกแล้วแก้/ลบไม่ได้ "
+                                 "และถ้าถูกแก้จากภายนอกโปรแกรมจะกู้คืนให้")
+        actions.addWidget(self.lock_btn)
         actions.addStretch()
         actions.addWidget(self._button("ออกเอกสาร PDF / Excel",
                                        lambda: self.show_page(5)))
@@ -2181,6 +2197,7 @@ class BOMWindow(QMainWindow):
         self.status.setText(message)
 
     def render_all(self):
+        self._enforce_locks()
         self.render_dashboard()
         self.render_bom()
         self.render_steel()
@@ -2402,6 +2419,13 @@ class BOMWindow(QMainWindow):
                     cell.setForeground(QBrush(QColor("#A86521")))
                 if col == 8 and "ยัง" in str(val):
                     cell.setForeground(QBrush(QColor("#A86521")))
+                owner_text = bom_lock.owner_label(item)
+                if owner_text:
+                    cell.setToolTip(owner_text)
+                    if col == 1:
+                        mark = "🔒 " if bom_lock.is_locked(item) else "👤 "
+                        cell.setText(mark + cell.text())
+                        cell.setBackground(QBrush(QColor("#FFF6D6")))
                 self.bom_table.setItem(i, col, cell)
         self.bom_table.clearSelection()
 
@@ -3260,6 +3284,9 @@ class BOMWindow(QMainWindow):
         if existing and index is None:
             return
         prev = data[index] if index is not None else {}
+        if kind == "items" and index is not None and bom_lock.is_locked(prev):
+            self._warn_locked(prev, "แก้ไข")
+            return
         row = {**(defaults or {}), **prev}
         if kind == "items" and index is None:
             row.setdefault("category", bom_categories.UNCATEGORIZED)
@@ -3333,13 +3360,88 @@ class BOMWindow(QMainWindow):
             return
         if index is None:
             data.append({"id": bom_core.next_id(data), **values})
+            if kind == "items":
+                bom_lock.mark_new_item(data[-1], self._lock_owner())
+                self.lock_registry.remember(data[-1])
         else:
             data[index] = {**prev, **values}
         self.changed()
 
+    @property
+    def lock_registry(self):
+        """Locked-item copy kept next to the current draft file."""
+        path = Path(self.cache_path).with_name("locked_items.json")
+        if self._lock_registry is None or self._lock_registry.path != path:
+            self._lock_registry = bom_lock.LockRegistry(path)
+        return self._lock_registry
+
+    def _lock_owner(self):
+        author = QSettings("CraneVehicle", "BOMManager").value("report/author", "")
+        return bom_lock.default_owner(author)
+
+    def _warn_locked(self, item, action):
+        QMessageBox.information(
+            self, "รายการนี้ล็อกอยู่",
+            f'BOM {item.get("id")} • {item.get("name", "")}\n'
+            f'{bom_lock.owner_label(item)}\n\n'
+            f'ต้องกด "🔒 ล็อก / 🔓 ปลดล็อก" เพื่อปลดล็อกก่อน จึงจะ{action}ได้')
+
+    def toggle_item_lock(self):
+        index = self._selected_index("items")
+        if index is None:
+            return
+        item = self.payload["items"][index]
+        if bom_lock.is_locked(item):
+            if QMessageBox.question(
+                    self, "ยืนยันปลดล็อก",
+                    f'ปลดล็อก BOM {item.get("id")} • {item.get("name", "")} หรือไม่?\n'
+                    "หลังปลดล็อก รายการนี้แก้ไขและลบได้ และจะไม่ถูกกู้คืนอัตโนมัติ"
+            ) != QMessageBox.StandardButton.Yes:
+                return
+            item[bom_lock.LOCKED] = False
+            item.pop(bom_lock.LOCKED_BY, None)
+            self.lock_registry.forget(item.get("id"))
+            self.changed()
+            self.set_status(f'ปลดล็อก BOM ID {item.get("id")} แล้ว')
+        else:
+            item[bom_lock.LOCKED] = True
+            item[bom_lock.LOCKED_BY] = self._lock_owner()
+            self.lock_registry.remember(item)
+            self.changed()
+            self.set_status(f'ล็อก BOM ID {item.get("id")} แล้ว · ห้ามแก้/ลบจนกว่าจะปลดล็อก')
+
+    def _enforce_locks(self):
+        """Put back locked items changed or removed outside the app's own lock flow."""
+        if not hasattr(self, "_lock_registry") or not hasattr(self, "cache_path"):
+            return []
+        repairs = self.lock_registry.enforce(self.payload)
+        if not repairs:
+            return repairs
+        self.dirty = True
+        self.revision += 1
+        self._write_cache()
+        lines = [f"BOM {bom_id} • {name}: {what}" for bom_id, name, what in repairs]
+        self.debugger.event("WARNING", "bom", "LOCKED_ITEMS_RESTORED", " | ".join(lines))
+        self.set_status(f"กู้คืนรายการที่ล็อก {len(repairs)} รายการ · รอซิงก์ GitHub")
+        if hasattr(self, "auto_sync_timer"):
+            self._schedule_auto_sync()
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Icon.Warning)
+        box.setWindowTitle("กู้คืนรายการที่ล็อกไว้")
+        box.setText("พบรายการที่ล็อกไว้ถูกลบหรือถูกแก้จากภายนอกโปรแกรม\n"
+                    "โปรแกรมกู้คืนให้แล้ว:\n\n" + "\n".join(lines[:15]) +
+                    (f"\n... อีก {len(lines) - 15} รายการ" if len(lines) > 15 else ""))
+        box.setModal(False)
+        box.show()
+        self._lock_notice = box
+        return repairs
+
     def delete_record(self, kind):
         index = self._selected_index(kind)
         if index is None:
+            return
+        if kind == "items" and bom_lock.is_locked(self.payload["items"][index]):
+            self._warn_locked(self.payload["items"][index], "ลบ")
             return
         if QMessageBox.question(self, "ยืนยันลบ", "ต้องการลบรายการที่เลือกหรือไม่?") != QMessageBox.StandardButton.Yes:
             return
@@ -3615,6 +3717,7 @@ class BOMWindow(QMainWindow):
         self.sync_btn.setEnabled(False)
         self.auto_sync_timer.stop()
         self._refresh_sync_state()
+        self._enforce_locks()
         rev = self.revision
         snapshot = copy.deepcopy(self.payload)
         snapshot["updatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
