@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "รถเคลื่อนย้ายซากสัตว์เพื่อการศึกษา",
-  "updatedAt": "2026-12-20T18:46:17+00:00",
+  "updatedAt": "2026-12-20T19:01:34+00:00",
   "currency": "THB",
   "items": [
     {
@@ -3164,6 +3164,18 @@
       "section": "5. 72 V control cabinet (ตู้ควบคุม 72V)",
       "side": "structure",
       "type": "Machined / fabricated parts"
+    },
+    {
+      "id": "901",
+      "name": "TEST RESTORE (Claude test - will delete)",
+      "category": "อื่น ๆ",
+      "qty": 1,
+      "unit": "pcs",
+      "unitPrice": null,
+      "addedBy": "Suriya",
+      "addedAt": "2026-12-20 10:55",
+      "locked": true,
+      "lockedBy": "Suriya"
     }
   ],
   "purchases": [
