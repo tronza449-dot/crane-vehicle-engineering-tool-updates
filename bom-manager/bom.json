@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "รถเคลื่อนย้ายซากสัตว์เพื่อการศึกษา",
-  "updatedAt": "2026-12-21T22:26:47+00:00",
+  "updatedAt": "2026-12-21T23:18:41+00:00",
   "currency": "THB",
   "items": [
     {
@@ -3164,6 +3164,22 @@
       "section": "5. 72 V control cabinet (ตู้ควบคุม 72V)",
       "side": "structure",
       "type": "Machined / fabricated parts"
+    },
+    {
+      "category": "ฮาร์ดแวร์/อื่นๆ",
+      "section": "4. Crane + slew drive (เครน)",
+      "spec": "รูใน 10 โตนอก 15 หนา 6 มม. เหล็ก พร้อมสกรูตัวหนอน 1 ตัว (โมเดลใช้ M3×4 — ร้านไม่บอกขนาดสกรู)",
+      "connection": "เพลามอเตอร์ 5882-50ZY เหนือเฟือง SD06",
+      "status": "ตัวเลือกที่เลือก",
+      "id": "202",
+      "name": "SD13 shaft collar, bore Ø10, OD 15, width 6, with M3 set screw (above sprocket SD06 on motor shaft)",
+      "qty": 1,
+      "unit": "ตัว",
+      "unitPrice": 39.0,
+      "link": "https://shopee.co.th/product/216608290/26804999026",
+      "supplier": "Shopee – 48Tools",
+      "partNumber": "",
+      "notes": "21 ธ.ค. 2026: กันเฟือง SD06 เลื่อนขึ้นตามเพลายาว 51 มม. (ไม่ได้ช่วยส่งแรงบิด ยังต้องใช้สกรูตัวหนอน M6 สองตัวเดิม); ราคา ฿39 จากหน้าร้านหลังกดเลือกรุ่น 10 มม.; สกรูขันลงบนด้านแบนของเพลา + น้ำยาล็อกเกลียว; [SolidWorks: SD13_Shaft_Collar_D10xD15x6_P3D + FX_SetScrew_M3x4_DIN916_P3D] (Claude)"
     }
   ],
   "purchases": [
