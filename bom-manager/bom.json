@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "รถเคลื่อนย้ายซากสัตว์เพื่อการศึกษา",
-  "updatedAt": "2026-12-22T12:05:07+00:00",
+  "updatedAt": "2026-12-22T12:30:10+00:00",
   "currency": "THB",
   "items": [
     {
@@ -2133,15 +2133,15 @@
     {
       "id": "138",
       "category": "เครื่องกล",
-      "name": "SD01B crane-post clamp collar, rear half (with limit cam), machined",
-      "spec": "",
+      "name": "SD01B crane-post clamp collar, rear half (same height as SD01A, slot for SD12 cam), machined",
+      "spec": "รู Ø100.6 สูงรวม 73.8 มม. เท่า SD01A เว้นช่องกว้าง 50 มม. ให้ตัวกดลิมิต SD12 (#199)",
       "qty": 1,
       "unit": "ชิ้น",
       "connection": "",
       "unitPrice": 60.0,
       "link": "https://pwat.co.th/",
       "status": "ราคาประเมินจากน้ำหนัก CAD",
-      "notes": " | 30 ต.ค. 2026: แยกจากแถว #112 (SD01 crane-post clamp collar, 2 halves (SD01A front, tall, M12 bolt hole; SD01B rear with limit cam), machined) ให้ 1 แถว = 1 ขนาด; ราคาประมาณ — แยกจากรายการเดิม รอใบเสนอราคา/เช็คร้าน (Claude) | 1 พ.ย. 2026: ราคาประเมิน = น้ำหนัก CAD 1.68 kg × เหล็ก 35 บาท/kg (Claude) | 13 ธ.ค. 2026: ลูกเบี้ยวกดลิมิตแยกเป็นชิ้น SD12 (#199) ยึดด้วย M6 สองตัว — ปลอกมีรูเกลียว M6 สองรูที่หน้าบน (แก้ในชุดพิมพ์ 3D แล้ว โมเดลหลักยังไม่แก้) (Claude)",
+      "notes": " | 30 ต.ค. 2026: แยกจากแถว #112 (SD01 crane-post clamp collar, 2 halves (SD01A front, tall, M12 bolt hole; SD01B rear with limit cam), machined) ให้ 1 แถว = 1 ขนาด; ราคาประมาณ — แยกจากรายการเดิม รอใบเสนอราคา/เช็คร้าน (Claude) | 1 พ.ย. 2026: ราคาประเมิน = น้ำหนัก CAD 1.68 kg × เหล็ก 35 บาท/kg (Claude) | 13 ธ.ค. 2026: ลูกเบี้ยวกดลิมิตแยกเป็นชิ้น SD12 (#199) ยึดด้วย M6 สองตัว — ปลอกมีรูเกลียว M6 สองรูที่หน้าบน (แก้ในชุดพิมพ์ 3D แล้ว โมเดลหลักยังไม่แก้) (Claude) | 22 ธ.ค. 2026: เพิ่มความสูง 25.8 มม. ให้เท่า SD01A; น้ำหนัก CAD 1.75 กก. × 35 = 61 บาท (คงราคา 60) ยังไม่รวมค่ากลึง (Claude)",
       "partNumber": "",
       "supplier": "",
       "unitWeightKg": null,
