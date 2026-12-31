@@ -5,6 +5,8 @@ from PySide6.QtCore import Qt, QPointF, QRectF, QSize, QTimer, QStandardPaths, S
 from PySide6.QtGui import QPainter,QPen,QBrush,QColor,QPolygonF,QPageSize,QPdfWriter,QFont,QTextDocument,QPageLayout,QFontDatabase,QIcon,QPixmap,QTextOption
 from PySide6.QtWidgets import *
 from PySide6.QtPrintSupport import QPrinter
+from dashboard_page import DashboardPage
+from energy_per_action import EnergyPerActionPage
 from cloud_sync import (
     DEFAULT_REPO as CLOUD_DEFAULT_REPO,
     DEFAULT_BRANCH as CLOUD_DEFAULT_BRANCH,
@@ -33,7 +35,7 @@ except Exception:
 
 
 APP_NAME = "Crane Vehicle Engineering Tool"
-APP_VERSION = "53.8.91"
+APP_VERSION = "53.8.92"
 
 # Confirmed project geometry
 VEHICLE_WIDTH_M = 1.00
@@ -1187,7 +1189,7 @@ class App(QMainWindow):
         app_font=QFont(choose_ui_font_family());app_font.setPointSizeF(10.8);app_font.setStyleStrategy(QFont.PreferAntialias);self.setFont(app_font)
         self.tabs=QTabWidget()
         self.tabs.tabBar().hide();self.setCentralWidget(self.tabs)
-        self.make_home();self.make_torque();self.make_electrical();self.make_winch();self.make_crane();self.make_slope();self.make_fbd();self.make_components();self.make_worstcase();self.make_calc_steps();self.make_design();self.make_graph();self.make_report();self.make_thai_help();self.make_stability_hub();self.make_project_tools();self.make_safety_logic_simulator();self.make_variable_dictionary_page();self.make_hardware_io_manager();self.make_telemetry_page();self.make_integration_suite();self.setup_navigation_dock();self.setup_status_bar_ui();self.setup_dynamic_tabs()
+        self.make_home();self.make_torque();self.make_electrical();self.make_winch();self.energyPage=EnergyPerActionPage(self);self.dashboardPage=DashboardPage(self);self.make_crane();self.make_slope();self.make_fbd();self.make_components();self.make_worstcase();self.make_calc_steps();self.make_design();self.make_graph();self.make_report();self.make_thai_help();self.make_stability_hub();self.make_project_tools();self.make_safety_logic_simulator();self.make_variable_dictionary_page();self.make_hardware_io_manager();self.make_telemetry_page();self.make_integration_suite();self.setup_navigation_dock();self.setup_status_bar_ui();self.setup_dynamic_tabs()
         self.calc_all()
         # Automatically restore the most recently entered values.
         self.restore_last_values(silent=True)
@@ -2764,9 +2766,11 @@ void loop() {{
 
         s=QLabel("MAIN");s.setObjectName("navSection");lay.addWidget(s)
         lay.addWidget(self._make_nav_button("home","⌂   หน้าแรก / Home",self.show_home_mode))
+        lay.addWidget(self._make_nav_button("dashboard","▦   สรุป / Dashboard",self.show_dashboard_mode))
         lay.addWidget(self._make_nav_button("torque","T   Drive Torque",self.show_torque_mode))
         lay.addWidget(self._make_nav_button("electrical","B   Battery / Electrical",self.show_electrical_mode))
         lay.addWidget(self._make_nav_button("winch","W   Winch",self.show_winch_mode))
+        lay.addWidget(self._make_nav_button("energy","E   ไฟต่อครั้ง / Energy",self.show_energy_mode))
         lay.addWidget(self._make_nav_button("stability","S   Stability",self.show_stability_mode))
         lay.addWidget(self._make_nav_button("safety","C   Control Logic",self.show_safety_logic_mode))
         lay.addWidget(self._make_nav_button("telemetry","D   WiFi / Live Telemetry",self.show_telemetry_mode))
@@ -2786,7 +2790,9 @@ void loop() {{
         update.setStyleSheet("color:#475467;background:#f8fafc;border:1px solid #e4e7ec;border-radius:8px;padding:7px;font-size:9pt;font-weight:800;")
         lay.addWidget(autosave);lay.addWidget(self.navCloudStatus);lay.addWidget(update)
 
-        dock.setWidget(panel)
+        navScroll=QScrollArea();navScroll.setWidgetResizable(True);navScroll.setFrameShape(QFrame.NoFrame)
+        navScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff);navScroll.setWidget(panel)
+        dock.setWidget(navScroll)
         self.addDockWidget(Qt.LeftDockWidgetArea,dock)
         prefs=self.load_ui_preferences()
         dock.setVisible(bool(prefs.get("navigation_visible",True)))
@@ -2823,7 +2829,7 @@ void loop() {{
 
         pages=[
             ("Home","homePage"),("Drive_Torque","torquePage"),("Battery_Electrical","electricalPage"),
-            ("Winch","winchPage"),("Stability","stabilityHubPage"),("Project_Report","projectToolsPage"),
+            ("Winch","winchPage"),("Energy_Per_Action","energyPage"),("Dashboard","dashboardPage"),("Stability","stabilityHubPage"),("Project_Report","projectToolsPage"),
             ("Control_Logic","safetyPage"),("WiFi_Telemetry","telemetryPage"),
             ("Engineering_Suite","integrationPage"),("Variables","variableDictionaryPage"),
         ]
@@ -4380,7 +4386,7 @@ void loop() {{
             except Exception:
                 pass
         self._mode_pages={
-            "home":self.homePage,"torque":self.torquePage,"electrical":self.electricalPage,"winch":self.winchPage,"crane":self.cranePage,
+            "home":self.homePage,"torque":self.torquePage,"electrical":self.electricalPage,"winch":self.winchPage,"energy":self.energyPage,"dashboard":self.dashboardPage,"crane":self.cranePage,
             "slope":self.slopePage,"fbd":self.fbdPage,"components":self.componentsPage,
             "worst":self.worstPage,"steps":self.stepsPage,"design":self.designPage,
             "graph":getattr(self,"graphPage",None),"report":self.reportPage,"help":self.helpPage,"tools":self.projectToolsPage,"safety":self.safetyPage,"variables":self.variableDictionaryPage,"telemetry":self.telemetryPage,"integration":self.integrationPage}
@@ -5051,6 +5057,17 @@ void loop() {{
         self._set_active_nav("winch")
         self.calc_winch()
 
+    def show_dashboard_mode(self):
+        self.calc_all()
+        self._show_only_page(self.dashboardPage)
+        self._set_active_nav("dashboard")
+        self.dashboardPage.refresh()
+
+    def show_energy_mode(self):
+        self._show_only_page(self.energyPage)
+        self._set_active_nav("energy")
+        self.energyPage.refresh()
+
     def show_stability_mode(self):
         # Stability uses its own internal navigation created below.
         self._show_only_page(self.stabilityHubPage)
@@ -5277,6 +5294,8 @@ void loop() {{
         sec.setStyleSheet("color:#17324d;font-size:11.5pt;font-weight:900;")
         row.addWidget(sec);row.addStretch(1)
         reportBtn=QPushButton("Project / Final Report");reportBtn.setObjectName("secondaryButton");reportBtn.clicked.connect(self.show_project_tools_mode)
+        dashBtn=QPushButton("เปิดหน้าสรุปการคำนวณ");dashBtn.setObjectName("primaryButton");dashBtn.clicked.connect(self.show_dashboard_mode)
+        row.addWidget(dashBtn)
         row.addWidget(reportBtn)
         root.addLayout(row)
 
@@ -7090,6 +7109,8 @@ void loop() {{
     def _core_recalculate(self):
         self.calc_torque();self.calc_electrical();self.calc_winch();self.calc_all()
         self.update_input_source_indicators()
+        if hasattr(self,"energyPage"):self.energyPage.refresh()
+        if hasattr(self,"dashboardPage") and self.dashboardPage.isVisible():self.dashboardPage.refresh()
         if hasattr(self,"hwRows"):self.update_hardware_manager()
 
 
